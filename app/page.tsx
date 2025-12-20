@@ -17,7 +17,7 @@ export default function Home() {
     },
     {
       title: 'Confetti button',
-      description: 'An interactive button that creates a colorful confetti explosion',
+      description: 'A colorful confetti explosion',
       path: '/prototypes/confetti-button'
     },
     // Add your new prototypes here like this:
