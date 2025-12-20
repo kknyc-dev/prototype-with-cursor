@@ -3,8 +3,11 @@
 import Link from "next/link";
 import styles from './styles/home.module.css';
 import { inter, bricolageGrotesque, outfit, gaegu } from './fonts';
+import { useState } from 'react';
 
 export default function Home() {
+  const [isAnimating, setIsAnimating] = useState(false);
+
   // Add your prototypes to this array
   const prototypes = [
     {
@@ -25,6 +28,13 @@ export default function Home() {
     // },
   ];
 
+  const handleTrigger = () => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    // Matches the 4s duration in CSS
+    setTimeout(() => setIsAnimating(false), 4000);
+  };
+
   return (
     <div className={styles.pageWrapper}>
       {/* Film Grain Overlay */}
@@ -33,7 +43,16 @@ export default function Home() {
       <div className={`${styles.container} ${inter.className}`}>
         <header className={styles.header}>
           <h1 className={`${styles.title} ${bricolageGrotesque.className}`}>
-            <span className={styles.nameTrigger}>ka<span className={styles.dotI}>i</span>’s</span> <span className={styles.playWord}>pla<span className={styles.handDrawnLetter}>y</span>gr<span className={styles.accentDot}>o</span>und</span>
+            <span 
+              className={`${styles.nameTrigger} ${isAnimating ? styles.isAnimating : ''}`}
+              onMouseEnter={handleTrigger}
+            >
+              ka<span className={styles.dotI}>i</span>’s
+            </span> 
+            {' '}
+            <span className={styles.playWord}>
+              pla<span className={`${styles.handDrawnLetter} ${isAnimating ? styles.isAnimating : ''}`}>y</span>gr<span className={`${styles.accentDot} ${isAnimating ? styles.isAnimating : ''}`}>o</span>und
+            </span>
           </h1>
         </header>
 
